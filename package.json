@@ -1,0 +1,11 @@
+{
+  "name": "virtual-location-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/locationEngine.test.js",
+    "lint": "node tests/staticCheck.js",
+    "start": "python3 -m http.server 4173"
+  }
+}
