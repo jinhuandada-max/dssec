@@ -1,0 +1,10 @@
+{
+  "name": "虚拟定位助手",
+  "short_name": "虚拟定位",
+  "description": "用于演示和测试的应用内虚拟坐标生成器。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "icons": []
+}

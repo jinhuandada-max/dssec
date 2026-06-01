@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>虚拟定位助手</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Virtual Location Studio</p>
+          <h1>虚拟定位助手</h1>
+          <p class="hero-copy">在应用内快速生成、推演和分享虚拟坐标，适合演示、测试和路线原型验证。</p>
+        </div>
+        <div id="status" class="status" data-active="false">定位已暂停</div>
+      </section>
+
+      <section class="panel grid-two">
+        <form class="control-card" aria-label="虚拟定位参数">
+          <label>
+            位置预设
+            <select id="preset"></select>
+          </label>
+          <div class="field-grid">
+            <label>
+              纬度
+              <input id="latitude" type="number" step="0.000001" min="-90" max="90" required />
+            </label>
+            <label>
+              经度
+              <input id="longitude" type="number" step="0.000001" min="-180" max="180" required />
+            </label>
+          </div>
+          <div class="field-grid">
+            <label>
+              精度半径（米）
+              <input id="accuracy" type="number" value="25" min="1" max="5000" />
+            </label>
+            <label>
+              速度（m/s）
+              <input id="speed" type="number" value="1.4" min="0" max="90" step="0.1" />
+            </label>
+          </div>
+          <label>
+            航向角（0° 为正北）
+            <input id="heading" type="range" value="90" min="0" max="359" />
+          </label>
+          <div class="button-row">
+            <button id="activate" type="button" class="primary">启用虚拟定位</button>
+            <button id="pause" type="button">暂停</button>
+          </div>
+        </form>
+
+        <article class="map-card" aria-label="虚拟地图预览">
+          <svg viewBox="0 0 100 100" role="img" aria-label="虚拟坐标地图">
+            <defs>
+              <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(148,163,184,.22)" stroke-width=".6" />
+              </pattern>
+              <radialGradient id="markerGlow">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity=".85" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="100" height="100" rx="6" fill="url(#grid)" />
+            <path id="trailPath" fill="none" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" />
+            <circle id="accuracyRing" cx="50" cy="50" r="8" fill="url(#markerGlow)" />
+            <circle id="mapMarker" cx="50" cy="50" r="2.2" fill="#f8fafc" stroke="#0284c7" stroke-width="1.1" />
+          </svg>
+        </article>
+      </section>
+
+      <section class="panel info-grid">
+        <article class="metric"><span>纬度</span><strong id="currentLat">--</strong></article>
+        <article class="metric"><span>经度</span><strong id="currentLng">--</strong></article>
+        <article class="metric"><span>精度</span><strong id="currentAccuracy">--</strong></article>
+        <article class="metric"><span>速度</span><strong id="currentSpeed">--</strong></article>
+        <article class="metric"><span>更新时间</span><strong id="currentTime">--</strong></article>
+      </section>
+
+      <section class="panel grid-two">
+        <article class="share-card">
+          <h2>分享与导出</h2>
+          <p>生成 Geo URI 或 JSON，便于在测试文档、工单和演示材料中复用。</p>
+          <div class="button-row">
+            <button id="copy" type="button" class="primary">复制 Geo URI</button>
+            <button id="export" type="button">导出 JSON</button>
+          </div>
+          <textarea id="shareOutput" readonly placeholder="点击按钮后显示可分享内容"></textarea>
+        </article>
+        <article class="log-card">
+          <h2>运行日志</h2>
+          <ul id="log"></ul>
+        </article>
+      </section>
+
+      <p class="safe-note">说明：本应用只在页面内部模拟和推演坐标，不会绕过系统权限，也不会修改设备 GPS 或第三方应用定位。</p>
+    </main>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
